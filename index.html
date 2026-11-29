@@ -372,7 +372,7 @@ function setHealth(text,ok,updatedAt){
  var sourceDate=updatedAt?new Date(updatedAt):null;
  var validDate=sourceDate&&Number.isFinite(sourceDate.getTime());
  var time=(validDate?sourceDate:new Date()).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
- el.textContent=(ok?"● LIVE · Data "+time:"○ DEMO MODE");el.style.color=ok?"var(--up)":"var(--down)";
+ el.textContent=(ok?"● "+(text||"LIVE")+" · "+time:"○ "+(text||"DATA UNCONFIRMED"));el.style.color=ok?"var(--up)":"var(--down)";
 }
 async function loadLiveFeed(manual){
  try{
@@ -391,7 +391,7 @@ async function loadLiveFeed(manual){
   }
   if(!response) throw (lastError||new Error("feed unavailable"));
   var payload=await response.json();
-  var staticFeedFresh=payload.updatedAt&&((Date.now()-new Date(payload.updatedAt).getTime())<=7*24*60*60*1000);
+  var staticFeedDate=payload.updatedAt?new Date(payload.updatedAt):null;\n  var staticFeedFresh=!!(staticFeedDate&&Number.isFinite(staticFeedDate.getTime())&&staticFeedDate.getTime()<=Date.now()+5*60*1000&&(Date.now()-staticFeedDate.getTime())<=7*24*60*60*1000&&Array.isArray(payload.cards));
   var cards=(staticFeedFresh?(payload.cards||[]):[]).map(function(c){return {
     tag:c.tag||"MARKET NEWS",
     time:c.time||"LATEST",
@@ -426,7 +426,7 @@ async function loadLiveFeed(manual){
    }
    if(researchResponse){
     var researchPayload=await researchResponse.json();
-    var researchFresh=researchPayload.updatedAt&&((Date.now()-new Date(researchPayload.updatedAt).getTime())<=7*24*60*60*1000);
+    var researchDate=researchPayload.updatedAt?new Date(researchPayload.updatedAt):null;\n    var researchFresh=!!(researchDate&&Number.isFinite(researchDate.getTime())&&researchDate.getTime()<=Date.now()+5*60*1000&&(Date.now()-researchDate.getTime())<=7*24*60*60*1000&&Array.isArray(researchPayload.cards));
     researchCards=(researchFresh?(researchPayload.cards||[]):[]).filter(function(c){return c&&c.title&&c.dek&&c.insight;}).map(function(c){
      var safeLink=typeof c.link==="string"&&/^https?:\/\//i.test(c.link)?c.link:null;
      return {
@@ -499,7 +499,7 @@ async function loadLiveFeed(manual){
   var marketUpdatedAt=window.__marketMindUpdatedAt||payload.updatedAt;
   equityRows=window.__marketMindEquities||[];window.__marketMindEquityUpdatedAt=window.__marketMindUpdatedAt||payload.updatedAt;renderAllEquityPages();
   renderCards(cards.length?cards:fallbackCards); updateMarkets(liveTickers); updateOverview(liveTickers,cards,marketUpdatedAt);
-  setHealth("LIVE FEED · "+cards.length+" cards · "+(signalCards.length?signalCards.length+" signals":intelligenceStatus==="live"?"no signals":"scanner offline"),true,payload.updatedAt);
+  setHealth(intelligenceStatus==="live"&&signalCards.length?"LIVE · Scanner refreshed · "+signalCards.length+" signals":researchCards.length?"EDITORIAL · Research available · Scanner unconfirmed":"FEED · "+cards.length+" cards · Scanner unconfirmed",intelligenceStatus==="live"&&signalCards.length>0,window.__marketMindUpdatedAt||payload.updatedAt);
   var refreshAction=document.getElementById("refreshAction");if(manual&&refreshAction)refreshAction.textContent="REFRESH";
  }catch(err){console.warn("Market Mind feed unavailable",err);renderCards(fallbackCards);setHealth("Feed unavailable • Demo mode",false);updateMarkets({});updateOverview({},fallbackCards,null);var refreshAction=document.getElementById("refreshAction");if(manual&&refreshAction)refreshAction.textContent="RETRY";}
 }

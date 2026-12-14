@@ -373,6 +373,7 @@ var allFeedCards=[];
 var activeFeedFilter="all";
 function feedCardMatches(card,filter){
  if(filter==="all")return true;
+ if(Array.isArray(card.channels))return card.channels.indexOf(filter)>=0;
  var haystack=[card.tag,card.type,card.title,card.dek,card.opportunityType,card.symbol].join(" ").toLowerCase();
  var rules={
   world:/world|global|cross.asset|market|asx 200|s&p|nasdaq|dow jones|vix|currency|commodit/,

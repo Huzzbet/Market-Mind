@@ -556,7 +556,9 @@ def main():
           "source":x["source"],
           "link":x["link"],
           "sourcePublishedAt":x.get("publishedAt"),
-          "catalystVerified":bool(x.get("publishedAt") and x.get("link")),
+          # A timestamped third-party headline is not primary-source confirmation.
+          # Keep this false until an ASX/company/regulator disclosure is checked.
+          "catalystVerified":False,
           "rank":70,
           "stock":{"ticker":st["symbol"],"history":hist,"threeYearReturn":round(((hist[-1][1]/hist[0][1])-1)*100,1) if len(hist)>1 and hist[0][1] else None,"consensus":rating,"target":con.get("target"),"upside":upside,"view":view,"analysts":con.get("analysts")}
         })

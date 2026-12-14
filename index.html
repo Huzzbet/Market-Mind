@@ -167,7 +167,20 @@ nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}nav::-webkit
 .equity-screen{padding-top:18px}.equity-toolbar{display:flex;gap:8px;align-items:center;margin:14px 0 12px}.equity-search{width:100%;min-width:0;background:#0a0f16;border:1px solid var(--line);color:var(--text);padding:12px;font:inherit;font-size:12px;outline:none}.equity-search:focus{border-color:var(--accent)}.equity-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:9px;margin:8px 0 12px}.equity-table{width:100%;border-collapse:collapse;font-size:11px}.equity-table th{text-align:right;color:var(--muted);font-size:8px;letter-spacing:.7px;text-transform:uppercase;font-weight:700;padding:9px 5px;border-bottom:1px solid var(--line)}.equity-table th:first-child,.equity-table td:first-child{text-align:left}.equity-table td{text-align:right;padding:12px 5px;border-bottom:1px solid var(--line);white-space:nowrap}.equity-table td:first-child{white-space:normal}.equity-symbol{display:block;font-weight:800;font-size:12px;color:var(--text)}.equity-name{display:block;color:var(--muted);font-size:9px;margin-top:3px}.equity-empty{padding:18px;border:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.5}.equity-positive{color:var(--up)}.equity-negative{color:var(--down)}.equity-pill{display:inline-block;padding:3px 5px;border:1px solid var(--line);font-size:8px;color:#b9c4d0}.equity-foot{font-size:9px;color:var(--muted);line-height:1.5;margin-top:14px}
 @media(max-width:420px){.equity-table{font-size:10px}.equity-table th{font-size:7px;padding:8px 3px}.equity-table td{padding:11px 3px}.equity-name{font-size:8px}}
 </style>
-<style id="swipe-feed-upgrade">.feed{scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.card{min-height:100%;height:auto;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:74px}.feed-actions{position:absolute;right:12px;top:50%;transform:translateY(-25%);z-index:6;display:flex;flex-direction:column;gap:13px}.feed-action{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(10,15,22,.75);color:#f3f6f8;display:grid;place-items:center;font-size:18px;cursor:pointer;backdrop-filter:blur(8px)}.feed-action-stack{display:flex;flex-direction:column;align-items:center;gap:4px}.feed-action-stack small{font-size:8px;color:#aab4c0;text-align:center;letter-spacing:.4px}.feed-action.saved{color:var(--accent);border-color:var(--accent)}@media(max-width:600px){.card{padding-right:62px;padding-bottom:78px}.feed-actions{right:10px;top:48%;gap:10px}.feed-action{width:38px;height:38px}}@media(min-width:800px){.feed-actions{right:24px}}</style></head>
+<style id="swipe-feed-upgrade">.feed{scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.card{min-height:100%;height:auto;scroll-snap-align:start;scroll-snap-stop:always;padding-bottom:74px}.feed-actions{position:absolute;right:12px;top:50%;transform:translateY(-25%);z-index:6;display:flex;flex-direction:column;gap:13px}.feed-action{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(10,15,22,.75);color:#f3f6f8;display:grid;place-items:center;font-size:18px;cursor:pointer;backdrop-filter:blur(8px)}.feed-action-stack{display:flex;flex-direction:column;align-items:center;gap:4px}.feed-action-stack small{font-size:8px;color:#aab4c0;text-align:center;letter-spacing:.4px}.feed-action.saved{color:var(--accent);border-color:var(--accent)}@media(max-width:600px){.card{padding-right:62px;padding-bottom:78px}.feed-actions{right:10px;top:48%;gap:10px}.feed-action{width:38px;height:38px}}@media(min-width:800px){.feed-actions{right:24px}}</style>
+<style id="market-mind-lite-feed-filters">
+.feed-filterbar{display:flex;align-items:center;gap:7px;flex:0 0 auto;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:9px 14px 10px;background:rgba(5,8,13,.97);border-bottom:1px solid var(--line);z-index:4}
+.feed-filterbar::-webkit-scrollbar{display:none}
+.feed-filter{flex:0 0 auto;border:1px solid #26313d;background:#0a0f16;color:#9ba6b2;border-radius:2px;padding:8px 11px;font:800 8px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.feed-filter[aria-pressed="true"]{border-color:var(--accent);background:rgba(255,176,0,.12);color:var(--accent)}
+.feed-filter:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.feed-filter-empty{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:28px;color:var(--text)}
+.feed-filter-empty small{color:var(--accent);font-size:9px;letter-spacing:1.3px;text-transform:uppercase}
+.feed-filter-empty h2{font-size:30px;line-height:1.05;letter-spacing:-1px;margin:12px 0}
+.feed-filter-empty p{max-width:420px;color:var(--muted);font-size:14px;line-height:1.5}
+@media(min-width:800px){.feed-filterbar{padding-left:58px;padding-right:58px}}
+</style>
+</head>
 <body>
 
 <div id="mm-splash" role="dialog" aria-label="Market Mind introduction" aria-modal="true">
@@ -208,6 +221,7 @@ nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}nav::-webkit
  <button class="terminal-more" id="openFullFeed" type="button">Explore full intelligence feed&nbsp; ↗</button>
  <div class="terminal-footer-note">Market data can be delayed. Derived signals are prompts for investigation, not standalone buy or sell recommendations.</div>
 </section>
+<div class="feed-filterbar" id="feedFilters" role="tablist" aria-label="Filter market intelligence feed"><button class="feed-filter" type="button" data-feed-filter="all" aria-pressed="true">For You</button><button class="feed-filter" type="button" data-feed-filter="world">World Markets</button><button class="feed-filter" type="button" data-feed-filter="economy">Economy</button><button class="feed-filter" type="button" data-feed-filter="stocks">Stocks</button><button class="feed-filter" type="button" data-feed-filter="trends">Trends</button><button class="feed-filter" type="button" data-feed-filter="opportunities">Opportunities</button><button class="feed-filter" type="button" data-feed-filter="risk">Risk Radar</button></div>
 <main class="feed" id="feed" style="display:block"></main><section class="screen equity-screen" id="asxScreen"><div class="screen-title">ASX Stocks</div><div class="screen-sub">Australian equities · daily prices, momentum and trend context.</div><div class="equity-toolbar"><input class="equity-search" id="asxSearch" type="search" placeholder="Search ASX companies or tickers" autocomplete="off"></div><div class="equity-meta"><span id="asxEquityCount">Loading ASX coverage…</span><span id="asxEquityUpdated">Awaiting data</span></div><div id="asxEquityRows" class="equity-empty">Connecting to the Australian equity feed…</div><div class="equity-foot">Prices are sourced from the prototype market-data endpoint and may be delayed or incomplete. Returns are price-only, not total returns. Not investment advice.</div></section>
 <section class="screen equity-screen" id="usScreen"><div class="screen-title">US Stocks</div><div class="screen-sub">Major US companies · daily prices, momentum and trend context.</div><div class="equity-toolbar"><input class="equity-search" id="usSearch" type="search" placeholder="Search US companies or tickers" autocomplete="off"></div><div class="equity-meta"><span id="usEquityCount">Loading US coverage…</span><span id="usEquityUpdated">Awaiting data</span></div><div id="usEquityRows" class="equity-empty">Connecting to the US equity feed…</div><div class="equity-foot">Prices are sourced from the prototype market-data endpoint and may be delayed or incomplete. Returns are price-only, not total returns. Not investment advice.</div></section><section class="screen" id="marketsScreen"><div class="screen-title">Markets</div><div class="screen-sub">Key markets at a glance.</div><div class="section-label">Global markets</div><div class="market-grid" id="marketGrid"></div><div class="section-label">What matters</div><div class="list-row"><b>Rates</b><span>Watch yields & policy</span></div><div class="list-row"><b>Risk</b><span>Equities & volatility</span></div><div class="list-row"><b>Commodities</b><span>Oil & gold</span></div></section><section class="screen" id="watchScreen"><div class="screen-title">Watchlist</div><div class="screen-sub">Markets you want to keep close.</div><div id="watchlistRows"></div><div class="section-label">Add markets</div><div class="market-grid" id="watchAddGrid"></div></section><section class="screen" id="moreScreen"><a class="list-row" href="./valuation.html" style="text-decoration:none;color:inherit"><div><b>Valuation Lab</b><span style="display:block">DCF · scenarios · sensitivity · six research candidates</span></div><span>OPEN ↗</span></a><div class="screen-title">More</div><div class="screen-sub">Market Mind intelligence, kept simple.</div><div class="list-row" id="refreshRow"><div><b>Refresh feed</b><span style="display:block">Pull the latest market intelligence</span></div><span id="refreshAction">REFRESH</span></div><div class="list-row"><div><b>Data sources</b><span style="display:block">Market Mind feed &amp; market data</span></div><span>LIVE</span></div><div class="list-row"><div><b>Watchlist</b><span style="display:block">Saved locally on this device</span></div><span>PRIVATE</span></div><div class="section-label">About</div><div class="list-row"><div><b>Market Mind</b><span style="display:block">Independent market intelligence</span></div><span>v1</span></div></section>
 <div class="progress"><i id="progress"></i></div>
@@ -355,7 +369,29 @@ function marketLens(c){
  return '<div class="market-lens"><div class="market-lens-head"><b>Market lens</b><span>Signal context</span></div><div class="market-lens-items">'+items.slice(0,3).map(function(x){return '<div class="market-lens-item"><small>'+esc(x.label)+'</small><strong>'+esc(x.value)+'</strong><em>'+esc(x.note||"Context")+'</em></div>';}).join("")+'</div></div>';
 }
 
+var allFeedCards=[];
+var activeFeedFilter="all";
+function feedCardMatches(card,filter){
+ if(filter==="all")return true;
+ var haystack=[card.tag,card.type,card.title,card.dek,card.opportunityType,card.symbol].join(" ").toLowerCase();
+ var rules={
+  world:/world|global|cross.asset|market|asx 200|s&p|nasdaq|dow jones|vix|currency|commodit/,
+  economy:/macro|economic|econom|rates|yield|inflation|cpi|employment|jobs|rba|fed|central bank|gdp|policy|bond/,
+  stocks:/stock|equity|company|companies|asx|ticker|earnings|shares|financials|healthcare|materials|property|retail/,
+  trends:/trend|theme|sector|rotation|commodit|artificial intelligence|\bai\b|cyber|defence|lithium|copper|energy|semiconductor|data cent/,
+  opportunities:/opportunit|technical|breakout|momentum|relative strength|setup|leader|scanner|research priority|developing/,
+  risk:/risk|vix|volatility|warning|deteriorat|downside|credit|drawdown|geopolit|uncertaint/
+ };
+ return !!(rules[filter]&&rules[filter].test(haystack));
+}
+function emptyFilterCard(filter){
+ var labels={world:"World Markets",economy:"Economic Intelligence",stocks:"Stock Spotlight",trends:"Emerging Trends",opportunities:"Opportunities",risk:"Risk Radar"};
+ return {tag:"FEED FILTER",time:"NO MATCHING STORIES",title:"Nothing in "+(labels[filter]||"this channel")+" right now",dek:"There are no current cards in this channel. Market Mind won't fill the feed with unrelated or invented stories.",data:[["CHANNEL",labels[filter]||filter],["STATUS","No matching cards"]],insight:"Try For You to see the complete market intelligence feed.",whyItMatters:"A quiet channel is better than manufactured activity.",investmentOpportunity:"We'll show stories here when the feed contains relevant, current information.",opportunityType:"FEED STATUS",source:"Market Mind"};
+}
 function renderCards(cards){
+ allFeedCards=Array.isArray(cards)?cards.slice():[];
+ var visibleCards=activeFeedFilter==="all"?allFeedCards:allFeedCards.filter(function(card){return feedCardMatches(card,activeFeedFilter);});
+ cards=visibleCards.length?visibleCards:[emptyFilterCard(activeFeedFilter)];
  var previousTop=feed.scrollTop;
  var previousCard=feed.querySelector(".card");
  var previousIndex=previousCard?Math.max(0,Math.round(previousTop/Math.max(1,previousCard.offsetHeight))):0;
@@ -372,7 +408,7 @@ function setHealth(text,ok,updatedAt){
  var sourceDate=updatedAt?new Date(updatedAt):null;
  var validDate=sourceDate&&Number.isFinite(sourceDate.getTime());
  var time=(validDate?sourceDate:new Date()).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
- el.textContent=(ok?"● LIVE · Data "+time:"○ DEMO MODE");el.style.color=ok?"var(--up)":"var(--down)";
+ el.textContent=(ok?"● "+(text||"LIVE")+" · "+time:"○ "+(text||"DATA UNCONFIRMED"));el.style.color=ok?"var(--up)":"var(--down)";
 }
 async function loadLiveFeed(manual){
  try{
@@ -391,7 +427,8 @@ async function loadLiveFeed(manual){
   }
   if(!response) throw (lastError||new Error("feed unavailable"));
   var payload=await response.json();
-  var staticFeedFresh=payload.updatedAt&&((Date.now()-new Date(payload.updatedAt).getTime())<=7*24*60*60*1000);
+  var staticFeedDate=payload.updatedAt?new Date(payload.updatedAt):null;
+  var staticFeedFresh=!!(staticFeedDate&&Number.isFinite(staticFeedDate.getTime())&&staticFeedDate.getTime()<=Date.now()+5*60*1000&&(Date.now()-staticFeedDate.getTime())<=7*24*60*60*1000&&Array.isArray(payload.cards));
   var cards=(staticFeedFresh?(payload.cards||[]):[]).map(function(c){return {
     tag:c.tag||"MARKET NEWS",
     time:c.time||"LATEST",
@@ -426,7 +463,8 @@ async function loadLiveFeed(manual){
    }
    if(researchResponse){
     var researchPayload=await researchResponse.json();
-    var researchFresh=researchPayload.updatedAt&&((Date.now()-new Date(researchPayload.updatedAt).getTime())<=7*24*60*60*1000);
+    var researchDate=researchPayload.updatedAt?new Date(researchPayload.updatedAt):null;
+    var researchFresh=!!(researchDate&&Number.isFinite(researchDate.getTime())&&researchDate.getTime()<=Date.now()+5*60*1000&&(Date.now()-researchDate.getTime())<=7*24*60*60*1000&&Array.isArray(researchPayload.cards));
     researchCards=(researchFresh?(researchPayload.cards||[]):[]).filter(function(c){return c&&c.title&&c.dek&&c.insight;}).map(function(c){
      var safeLink=typeof c.link==="string"&&/^https?:\/\//i.test(c.link)?c.link:null;
      return {
@@ -454,6 +492,9 @@ async function loadLiveFeed(manual){
    var mindResponse=await fetch("/api/mind?ts="+Date.now(),{cache:"no-store"});
    if(!mindResponse.ok)throw new Error("intelligence endpoint "+mindResponse.status);
    var mindPayload=await mindResponse.json();
+   var mindDate=mindPayload.updatedAt?new Date(mindPayload.updatedAt):null;
+   var mindFresh=!!(mindDate&&Number.isFinite(mindDate.getTime())&&mindDate.getTime()<=Date.now()+5*60*1000&&(Date.now()-mindDate.getTime())<=36*60*60*1000);
+   if(!mindFresh)throw new Error("scanner timestamp missing, future-dated or older than 36 hours");
    intelligenceStatus="live";
    window.__marketMindSnapshot=mindPayload.snapshot||null;
    window.__marketMindUpdatedAt=mindPayload.updatedAt||null;
@@ -499,7 +540,7 @@ async function loadLiveFeed(manual){
   var marketUpdatedAt=window.__marketMindUpdatedAt||payload.updatedAt;
   equityRows=window.__marketMindEquities||[];window.__marketMindEquityUpdatedAt=window.__marketMindUpdatedAt||payload.updatedAt;renderAllEquityPages();
   renderCards(cards.length?cards:fallbackCards); updateMarkets(liveTickers); updateOverview(liveTickers,cards,marketUpdatedAt);
-  setHealth("LIVE FEED · "+cards.length+" cards · "+(signalCards.length?signalCards.length+" signals":intelligenceStatus==="live"?"no signals":"scanner offline"),true,payload.updatedAt);
+  setHealth(intelligenceStatus==="live"&&signalCards.length?"SCANNER CONFIRMED · "+signalCards.length+" signals":researchCards.length?"EDITORIAL AVAILABLE · SCANNER UNCONFIRMED":"FEED LOADED · DATA UNCONFIRMED",intelligenceStatus==="live"&&signalCards.length>0,window.__marketMindUpdatedAt||payload.updatedAt);
   var refreshAction=document.getElementById("refreshAction");if(manual&&refreshAction)refreshAction.textContent="REFRESH";
  }catch(err){console.warn("Market Mind feed unavailable",err);renderCards(fallbackCards);setHealth("Feed unavailable • Demo mode",false);updateMarkets({});updateOverview({},fallbackCards,null);var refreshAction=document.getElementById("refreshAction");if(manual&&refreshAction)refreshAction.textContent="RETRY";}
 }
@@ -584,7 +625,17 @@ function renderAllEquityPages(){renderEquityPage("ASX",document.getElementById("
 document.getElementById("asxSearch")?.addEventListener("input",function(){renderEquityPage("ASX",this.value)});
 document.getElementById("usSearch")?.addEventListener("input",function(){renderEquityPage("US",this.value)});
 
-function showScreen(name){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});feed.style.display=name==="feed"?"block":"none";var target=document.getElementById(name==="overview"?"overviewScreen":name+"Screen");if(target){target.hidden=false;target.classList.add("active")}document.querySelectorAll(".navitem").forEach(function(n){n.classList.toggle("active",n.dataset.screen===name)});document.getElementById("progress").style.height="25%";}
+document.querySelectorAll("[data-feed-filter]").forEach(function(button){
+ button.addEventListener("click",function(){
+  activeFeedFilter=button.dataset.feedFilter||"all";
+  document.querySelectorAll("[data-feed-filter]").forEach(function(item){
+   var active=item===button;item.setAttribute("aria-pressed",active?"true":"false");
+  });
+  feed.scrollTop=0;
+  renderCards(allFeedCards);
+ });
+});
+function showScreen(name){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});feed.style.display=name==="feed"?"block":"none";var feedFilters=document.getElementById("feedFilters");if(feedFilters)feedFilters.style.display=name==="feed"?"flex":"none";var target=document.getElementById(name==="overview"?"overviewScreen":name+"Screen");if(target){target.hidden=false;target.classList.add("active")}document.querySelectorAll(".navitem").forEach(function(n){n.classList.toggle("active",n.dataset.screen===name)});document.getElementById("progress").style.height="25%";}
 function getWatchlist(){try{var saved=JSON.parse(localStorage.getItem("marketMindWatchlist")||"[]"),allowed=["^AXJO","^GSPC","^VIX","CL=F","GC=F","^TNX","AUDUSD=X"];return Array.isArray(saved)?saved.filter(function(sym,i){return allowed.indexOf(sym)>=0&&saved.indexOf(sym)===i}):[]}catch(e){return []}}
 function setWatchlist(a){try{localStorage.setItem("marketMindWatchlist",JSON.stringify(a))}catch(e){console.warn("Market Mind could not save watchlist",e)}}
 function renderWatchlist(t){var rows=document.getElementById("watchlistRows"),grid=document.getElementById("watchAddGrid");if(!rows||!grid)return;var defs=[["asx200","ASX 200","^AXJO"],["sp500","S&P 500","^GSPC"],["vix","VIX","^VIX"],["oil","WTI Crude","CL=F"],["gold","Gold","GC=F"],["us10","US 10Y","^TNX"],["aud","AUD/USD","AUDUSD=X"]],watch=getWatchlist();rows.innerHTML=watch.length?watch.map(function(sym){var d=defs.find(function(x){return x[2]===sym}),x=t[d[0]]||{};return "<div class=\"list-row\" data-remove=\""+sym+"\"><div><b>"+d[1]+"</b><span style=\"display:block\">Tap to remove</span></div><strong class=\""+(x.direction==="down"?"down":x.direction==="up"?"up":"")+"\">"+(x.value||"—")+" "+(x.change||"")+"</strong></div>"}).join(""):"<div class=\"list-row\"><div><b>No saved markets yet</b><span style=\"display:block\">Add one below to start your watchlist.</span></div></div>";grid.innerHTML=defs.map(function(d){var on=watch.indexOf(d[2])>=0;return "<button class=\"watch-add\" data-add=\""+d[2]+"\"><strong>"+(on?"✓ ":"")+d[1]+"</strong><span>"+(on?"Saved":"Add to watchlist")+"</span></button>"}).join("");grid.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){var s=b.dataset.add,a=getWatchlist();if(a.indexOf(s)<0)a.push(s);else a=a.filter(function(x){return x!==s});setWatchlist(a);renderWatchlist(t)}});rows.querySelectorAll("[data-remove]").forEach(function(r){r.onclick=function(){setWatchlist(getWatchlist().filter(function(x){return x!==r.dataset.remove}));renderWatchlist(t)}})}

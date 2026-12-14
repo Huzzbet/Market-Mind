@@ -15,6 +15,11 @@ for n,c in enumerate(cards,1):
     for key in ("tag","title","dek","data","insight","source"):
         if not c.get(key): errors.append(f"card {n}: missing {key}")
     if c.get("link") and not re.match(r"^https://",str(c["link"]),re.I): errors.append(f"card {n}: source link is not HTTPS")
+    channels=c.get("channels")
+    allowed={"world","economy","stocks","trends","opportunities","risk"}
+    if not isinstance(channels,list) or any(x not in allowed for x in channels): errors.append(f"card {n}: missing or invalid explicit channels")
+    priority=c.get("editorialPriority")
+    if not isinstance(priority,(int,float)) or not 0<=priority<=100: errors.append(f"card {n}: editorial priority outside 0-100")
     pub=c.get("sourcePublishedAt")
     if pub:
         try: dt=datetime.fromisoformat(pub.replace("Z","+00:00"))

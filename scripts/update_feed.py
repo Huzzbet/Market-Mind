@@ -381,6 +381,71 @@ def investment_lens(card):
         "stance":"RESEARCH"
     }
 
+CHANNEL_KEYS={"world","economy","stocks","trends","opportunities","risk"}
+
+def classify_card(card):
+    """Assign explicit feed channels from the card's evidence and subject."""
+    tag=(card.get("tag") or "").upper()
+    title=(card.get("title") or "").lower()
+    dek=(card.get("dek") or "").lower()
+    text=tag+" "+title+" "+dek
+    channels=set()
+
+    if "NARRATIVE" in tag or any(x in tag for x in ("ASX 200","US MARKETS","COMMODITIES","GOLD","CURRENCY")):
+        channels.add("world")
+    if any(x in tag for x in ("RATES","ECONOM","NARRATIVE")) or re.search(r"\b(rba|federal reserve|fed|inflation|cpi|employment|jobs|gdp|bond yield|interest rate|central bank|retail sales|wage)\b",text):
+        channels.add("economy")
+    if "STOCK INTELLIGENCE" in tag or "COMPANY ANNOUNCEMENT" in tag or "EARNINGS" in tag:
+        channels.add("stocks")
+    if any(x in text for x in ("artificial intelligence","data centre","datacenter","semiconductor","cybersecurity","cyber attack","lithium","copper","uranium","renewable energy","defence spending","defense spending","critical minerals","cloud computing")):
+        channels.add("trends")
+    if card.get("catalystVerified") is True and ("STOCK INTELLIGENCE" in tag or "COMPANY" in tag):
+        channels.add("opportunities")
+    if any(x in text for x in ("risk","volatility","vix","geopolit","credit stress","downgrade","warning","disruption","sanction","recession","drawdown","sell-off","selloff")):
+        channels.add("risk")
+    if "NEWS" in tag:
+        channels.add("world")
+        if re.search(r"\b(rba|federal reserve|fed|inflation|cpi|employment|jobs|gdp|bond yield|interest rate|central bank|retail sales|wage)\b",text):
+            channels.add("economy")
+        if re.search(r"\b(asx|nasdaq|s&p|shares|stock|earnings|company|companies|ticker|dividend|profit|revenue|guidance)\b",text):
+            channels.add("stocks")
+    return sorted(channels & CHANNEL_KEYS)
+
+def editorial_priority(card, now):
+    """Transparent feed-order score; not an investment probability or stock rating."""
+    tag=(card.get("tag") or "").upper()
+    score=45.0
+    if "NARRATIVE" in tag: score=100.0
+    elif "ASX 200" in tag or "US MARKETS" in tag: score=78.0
+    elif "RATES" in tag: score=75.0
+    elif "COMMODITIES" in tag or "GOLD" in tag or "CURRENCY" in tag: score=68.0
+    elif "STOCK INTELLIGENCE" in tag: score=55.0
+    elif "NEWS" in tag: score=58.0
+
+    source=(card.get("source") or "").lower()
+    if any(name in source for name in ("reuters","afr","market index","asx","rba","abs","federal reserve","sec")):
+        score+=12.0
+    elif any(name in source for name in ("marketscreener","fnarena","investsmart","bloomberg")):
+        score+=8.0
+    elif any(name in source for name in ("motley fool","simply wall st","stocktwits","kalkine")):
+        score-=4.0
+
+    published=card.get("sourcePublishedAt")
+    if published:
+        try:
+            dt=datetime.fromisoformat(published.replace("Z","+00:00"))
+            if dt.tzinfo is None: dt=dt.replace(tzinfo=timezone.utc)
+            age=max(0.0,(now.astimezone(timezone.utc)-dt.astimezone(timezone.utc)).total_seconds()/3600)
+            score+=max(0.0,12.0-(age/36.0)*12.0)
+        except (ValueError,TypeError):
+            score-=8.0
+    elif "STOCK INTELLIGENCE" in tag:
+        score-=12.0
+
+    if card.get("catalystVerified") is True: score+=8.0
+    if not card.get("link") and card.get("sourcePublishedAt"): score-=5.0
+    return round(max(0.0,min(100.0,score)),1)
+
 def main():
     now=datetime.now(ZoneInfo("Australia/Melbourne")); syms={"asx200":"^AXJO","sp500":"^GSPC","vix":"^VIX","oil":"CL=F","gold":"GC=F","us10":"^TNX","aud":"AUDUSD=X"}; m={}
     nasdaq=None
@@ -491,6 +556,7 @@ def main():
           "source":x["source"],
           "link":x["link"],
           "sourcePublishedAt":x.get("publishedAt"),
+          "catalystVerified":bool(x.get("publishedAt") and x.get("link")),
           "rank":70,
           "stock":{"ticker":st["symbol"],"history":hist,"threeYearReturn":round(((hist[-1][1]/hist[0][1])-1)*100,1) if len(hist)>1 and hist[0][1] else None,"consensus":rating,"target":con.get("target"),"upside":upside,"view":view,"analysts":con.get("analysts")}
         })
@@ -499,7 +565,7 @@ def main():
         for x in news(q):
             key=re.sub(r"[^a-z0-9]+","",x["title"].lower())
             if key in seen: continue
-            seen.add(key); cards.append({"tag":"NEWS / MARKET INTELLIGENCE","time":d,"title":x["title"],"dek":x["source"]+" • Published "+x["publishedAt"],"data":[["SOURCE",x["source"]],["TYPE","Market news"],["STATUS","Recent · verified timestamp"]],"insight":news_insight(x),"source":x["source"],"link":x["link"],"sourcePublishedAt":x.get("publishedAt"),"rank":88})
+            seen.add(key); cards.append({"tag":"NEWS / MARKET INTELLIGENCE","time":d,"title":x["title"],"dek":x["source"]+" • Published "+x["publishedAt"],"data":[["SOURCE",x["source"]],["TYPE","Market news"],["STATUS","Recent · verified timestamp"]],"insight":news_insight(x),"source":x["source"],"link":x["link"],"sourcePublishedAt":x.get("publishedAt"),"catalystVerified":False,"rank":88})
             if len(cards)>=13: break
         if len(cards)>=9: break
     cards.insert(0, daily_narrative(a, sp, vx, oil, gold, rate, aud, nasdaq, now))
@@ -508,6 +574,13 @@ def main():
         card["whyItMatters"]=lens["why"]
         card["investmentOpportunity"]=lens["opportunity"]
         card["opportunityType"]=lens["stance"]
+        card["channels"]=classify_card(card)
+        card["editorialPriority"]=editorial_priority(card,now)
+    # Keep the daily cross-asset brief pinned, then order other stories by
+    # evidence quality and freshness rather than a fixed ticker/news sequence.
+    cards.sort(key=lambda card:(0 if "NARRATIVE" in (card.get("tag") or "").upper() else 1,
+                                -float(card.get("editorialPriority",0)),
+                                card.get("title","").lower()))
     if len(cards)<10: raise SystemExit("Refusing to publish: fewer than 10 cards")
     def t(x): return {"value":x["value"],"direction":"up" if x["pct"]>=0 else "down","change":pct(x["pct"])}
     feed={"version":"1.4.0","updatedAt":now.isoformat(timespec="seconds"),"timezone":"Australia/Melbourne","tickers":{},"cards":cards}

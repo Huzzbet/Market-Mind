@@ -13,7 +13,7 @@ Keep the existing dark, mobile-first Bloomberg-meets-TikTok interface. Lite is a
 - **Economic Intelligence:** central banks, inflation, employment, growth, bond yields and policy.
 - **Stock Spotlight:** company-specific announcements, earnings, broker commentary and material developments.
 - **Emerging Trends:** sector rotation and structural themes such as AI, cybersecurity, energy and commodities.
-- **Opportunities:** developing technical setups and research candidates, with evidence and clear validation status.
+- **Opportunities:** reserved for research candidates that have passed primary-source catalyst confirmation or the Pro engine's technical validation. A third-party headline alone does not qualify.
 - **Risk Radar:** adverse catalysts, volatility, deteriorating conditions and key thesis risks.
 
 A card may appear in more than one channel. Empty channels should say that no matching current stories are available rather than filling space with unrelated content.
